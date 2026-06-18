@@ -1,0 +1,38 @@
+services:
+  # ── Backend Web Service ──
+  - type: web
+    name: sglenterprise-backend
+    env: docker
+    plan: free
+    region: singapore # Change to your preferred region (e.g. oregon, frankfurt)
+    branch: main
+    numInstances: 1
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sglenterprise-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true # Generates a secure random 256-bit key automatically
+      - key: CORS_ORIGINS
+        value: "*" # Set to your deployed frontend URL (e.g., https://your-site.vercel.app)
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false # Set in the Render Dashboard after setup
+      - key: SMTP_PASS
+        sync: false # Set in the Render Dashboard after setup
+      - key: CONTACT_EMAIL_TO
+        value: info@sglsolarodisha.com
+      - key: CONTACT_EMAIL_FROM
+        value: info@sglsolarodisha.com
+
+# ── PostgreSQL Database ──
+databases:
+  - name: sglenterprise-db
+    plan: free
+    region: singapore
